@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import { Button, StyleSheet, Text, View, Alert } from 'react-native';
-import * as Location from 'expo-location'; // 👈 Import the Expo Location module
+// 💡 IMPORTANT: Use Video from 'expo-av' for Expo projects
+import { Video } from 'expo-av'; 
+import * as Location from 'expo-location'; 
+
+// Getting the local video 
+// 💡 Ensure this path is correct relative to the file: e.g., if this file is in 'src/components', the video needs to be in 'src/videos'
+const localVideo = require("../videos/video.mp4"); 
 
 const GeolocationExample = () => {
   const [location, setLocation] = useState(null);
@@ -23,7 +29,8 @@ const GeolocationExample = () => {
 
     // 3. Get the current location data
     try {
-      let locationData = await Location.getCurrentPositionAsync({});
+      // 💡 Added `accuracy: 6` option for potentially faster/more accurate results
+      let locationData = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Highest });
       
       // 4. Update state with coordinates
       setLocation({
@@ -63,6 +70,19 @@ const GeolocationExample = () => {
         ) : (
           <Text style={styles.infoText}>Press the button to retrieve coordinates.</Text>
         )}
+      </View>
+
+      {/* Adding videos */}
+      <View style={styles.videoContainer}> 
+          {/* 💡 Video component requires sizing styles */}
+          <Video 
+            source={localVideo}
+            style={styles.videoPlayer} // Apply the new style
+            useNativeControls={true} // Recommended prop for controls
+            shouldPlay={false} // Start paused, let user press play
+            resizeMode="cover"
+            isLooping={true} // Optional: loop the video
+          /> 
       </View>
     </View>
   );
@@ -114,7 +134,21 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: 'red',
     marginBottom: 10,
-  }
+  },
+  // --- New/Corrected Styles for Video ---
+  videoContainer: {
+      width: '100%',
+      marginTop: 20,
+      alignItems: 'center', // Center the video player if it's smaller than 100% width
+  },
+  videoPlayer: {
+      marginTop: 10,
+      padding: 20, 
+      width: 350, // Explicit width
+      height: 200, // Explicit height
+      backgroundColor: '#000', // To show the container while loading
+  },
+  // ------------------------------------
 });
 
 export default GeolocationExample;
