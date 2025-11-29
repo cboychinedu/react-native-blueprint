@@ -31,6 +31,14 @@ When you're ready, run:
 
 ```bash
 npm run reset-project
+
+```
+
+
+## Build the app 
+
+```bash 
+   eas build -p android --profile preview
 ```
 
 This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
